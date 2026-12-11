@@ -6,13 +6,14 @@
 // ============================================================
 
 export const FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  databaseURL: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyBxPNwlVGSqzCDqu4PZsP4cN8WlFZhGYGs",
+  authDomain: "team-saga-48746.firebaseapp.com",
+  databaseURL: "https://team-saga-48746-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "team-saga-48746",
+  storageBucket: "team-saga-48746.firebasestorage.app",
+  messagingSenderId: "589657207740",
+  appId: "1:589657207740:web:4ea361650ae19aad86b1b9",
+  measurementId: "G-P60D0CWW4H"
 };
 
 // Change this (e.g. "march-session") to start a fresh room with
