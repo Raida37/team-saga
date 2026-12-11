@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Presenter · The Thing of Five</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cinzel:wght@600;800;900&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/confetti.js"></script>
+</head>
+<body class="role-presenter">
+  <div id="viewport">
+    <div id="deck"></div>
+  </div>
+  <div id="fx" aria-hidden="true"></div>
+  <div id="sfx" aria-hidden="true"></div>
+  <div id="toasts"></div>
+
+  <div id="qwall" hidden>
+    <div class="qwall-inner">
+      <h2>Questions from the crew <small>click a note to mark it answered · Q to close</small></h2>
+      <div class="board" data-board></div>
+    </div>
+  </div>
+
+  <div id="notes" hidden></div>
+
+  <div id="hud">
+    <span id="conn" class="dot" title="Connection"></span>
+    <span id="mode-badge"></span>
+    <span id="qcount" title="Unanswered questions (Q)">❓ 0</span>
+  </div>
+
+  <nav id="bar">
+    <button data-act="prev" title="Previous (←)">◀</button>
+    <span id="pos">1 / 1</span>
+    <button data-act="next" title="Next (→ or Space)">▶</button>
+    <span class="sep"></span>
+    <button data-act="reveal" title="Reveal answer (R)">Reveal</button>
+    <button data-act="lock" title="Lock voting (L)">Lock</button>
+    <button data-act="questions" title="Question wall (Q)">Questions</button>
+    <button data-act="notes" title="Speaker notes (N)">Notes</button>
+    <button data-act="full" title="Fullscreen (F)">Full screen</button>
+    <span class="sep"></span>
+    <button data-act="reset" class="danger" title="Clear all votes, questions and reactions">Reset</button>
+    <button data-act="logout" title="Sign out">Sign out</button>
+    <button data-act="help" title="Help (H)">?</button>
+  </nav>
+
+  <div id="help" hidden>
+    <h3>Presenter keys</h3>
+    <p><kbd>→</kbd> <kbd>Space</kbd> <kbd>PageDown</kbd> next &nbsp; <kbd>←</kbd> <kbd>PageUp</kbd> back</p>
+    <p><kbd>R</kbd> reveal quiz answer &nbsp; <kbd>L</kbd> lock / unlock voting</p>
+    <p><kbd>Q</kbd> question wall &nbsp; <kbd>N</kbd> speaker notes &nbsp; <kbd>F</kbd> full screen</p>
+    <p><kbd>C</kbd> clear floating reactions &nbsp; <kbd>H</kbd> this help</p>
+    <p>Move the mouse to the bottom of the screen to show the control bar.</p>
+  </div>
+
+  <div id="login" hidden>
+    <form class="login-card">
+      <div class="rune big">ᚨ</div>
+      <h2>Presenter sign-in</h2>
+      <p>Use the presenter email and password you created in Firebase.</p>
+      <input name="email" type="email" placeholder="Email" autocomplete="username" required>
+      <input name="password" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button type="submit">Enter the hall</button>
+      <p class="err" id="login-err"></p>
+    </form>
+  </div>
+
+  <div id="boot" class="boot">Lighting the torches…</div>
+
+  <script type="module" src="js/presenter.js"></script>
+</body>
+</html>

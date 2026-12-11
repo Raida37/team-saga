@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1714">
+<title>The Thing of Five</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Cinzel:wght@600;800;900&family=IM+Fell+English:ital@0;1&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="role-audience">
+  <header id="topbar">
+    <span id="conn" class="dot"></span>
+    <span id="title">The Thing of Five</span>
+    <span id="pos"></span>
+  </header>
+
+  <main id="stage">
+    <div id="deck"><div class="boot">Joining the crew…</div></div>
+    <div id="vote-msg"></div>
+  </main>
+
+  <div id="mini-fx" aria-hidden="true"></div>
+
+  <footer id="dock">
+    <div id="reactions"></div>
+    <button id="ask-btn">✍ Ask the speaker</button>
+  </footer>
+
+  <div id="ask" hidden>
+    <form class="ask-card">
+      <h3>Ask the speaker</h3>
+      <textarea name="text" maxlength="280" rows="4" placeholder="Your question…" required></textarea>
+      <input name="name" maxlength="40" placeholder="Your name (optional)">
+      <div class="row">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Send</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="flash"></div>
+  <script type="module" src="js/audience.js"></script>
+</body>
+</html>
