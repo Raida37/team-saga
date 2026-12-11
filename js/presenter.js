@@ -247,20 +247,23 @@ let heat = 0;
 
 function spawn(e) {
   if (!KIND[e]) return;
-  if (fx.childElementCount > 140) fx.firstChild.remove();
+  if (fx.childElementCount > 90) fx.firstChild.remove();
   const n = document.createElement('span');
   n.className = 'float ' + KIND[e];
-  n.textContent = e;
-  const size = 40 + Math.random() * 46;
-  n.style.cssText = `left:${4 + Math.random() * 88}vw;--size:${size}px;--dx:${(Math.random() - 0.5) * 22}vw;` +
-    `--rot:${(Math.random() - 0.5) * 70}deg;--dur:${3.2 + Math.random() * 2.4}s`;
-  n.addEventListener('animationend', () => n.remove());
+  const inner = document.createElement('i');
+  inner.textContent = e;
+  n.appendChild(inner);
+  const size = 46 + Math.random() * 40;
+  const dur = (KIND[e] === 'fire' ? 1.9 : 2.5) + Math.random() * 0.9;
+  n.style.cssText = `left:${4 + Math.random() * 88}vw;--size:${size}px;--dx:${(Math.random() - 0.5) * 16}vw;--dur:${dur}s;` +
+    `--delay:${(-Math.random() * 0.3).toFixed(2)}s`;
+  n.addEventListener('animationend', (ev) => { if (ev.target === n) n.remove(); });
   fx.appendChild(n);
 
   const now = Date.now();
   const arr = (recent[e] = (recent[e] || []).filter((t) => now - t < 3500));
   arr.push(now);
-  if (arr.length === 6 || arr.length === 15 || arr.length === 30 || (arr.length > 30 && arr.length % 20 === 0)) {
+  if (arr.length === 8 || arr.length === 18 || arr.length === 30 || (arr.length > 30 && arr.length % 20 === 0)) {
     combo(e, arr.length);
   }
   if (e === '🔥') { heat = Math.min(1, heat + 0.12); document.body.style.setProperty('--heat', heat); }
@@ -270,15 +273,22 @@ setInterval(() => {
   document.body.style.setProperty('--heat', heat);
 }, 400);
 
+let lastSfx = 0;
+const SPOTS = [[6, 8], [52, 8], [6, 70], [55, 70], [30, 6]];
 function combo(e, n) {
+  const now = Date.now();
+  if (now - lastSfx < 1500) return; // one sound effect at a time, never stacked
+  lastSfx = now;
+  sfx.innerHTML = '';
   const words = SFX[e];
   const w = document.createElement('div');
   w.className = 'sfx ' + KIND[e];
   w.textContent = words[Math.floor(Math.random() * words.length)];
-  w.style.cssText = `left:${15 + Math.random() * 55}vw;top:${12 + Math.random() * 50}vh;--rot:${(Math.random() - 0.5) * 24}deg;--scale:${Math.min(1.8, 0.9 + n / 30)}`;
+  const [x, y] = SPOTS[Math.floor(Math.random() * SPOTS.length)];
+  w.style.cssText = `left:${x + Math.random() * 6}vw;top:${y + Math.random() * 6}vh;--rot:${(Math.random() - 0.5) * 24}deg;--scale:${Math.min(1.8, 0.9 + n / 30)}`;
   w.addEventListener('animationend', () => w.remove());
   sfx.appendChild(w);
-  if (window.confetti && n >= 15) {
+  if (window.confetti && n >= 18) {
     const colors = { '😂': ['#f2c14e', '#1b1714'], '❤️': ['#b3261e', '#e46a6a'], '👏': ['#c9a24a', '#e9dcc0'], '🔥': ['#e2571e', '#f2a541'], '👍': ['#5d7a8a', '#e9dcc0'] }[e];
     confetti({ particleCount: 80, spread: 100, origin: { x: Math.random() * 0.6 + 0.2, y: 0.9 }, colors });
   }

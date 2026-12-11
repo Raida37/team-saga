@@ -95,28 +95,35 @@ function updateQuiz(el, s) {
 
 // ---------- reactions ----------
 let sentTimes = [];
-$('#reactions').addEventListener('click', (ev) => {
-  const b = ev.target.closest('.react');
+// Fires on finger-down (no waiting for the tap to finish), feedback first, network after.
+function react(b) {
   if (!b || !be) return;
-  const now = Date.now();
+  const now = performance.now();
   sentTimes = sentTimes.filter((t) => now - t < 10000);
-  if (sentTimes.length >= 25 || (sentTimes.length && now - sentTimes[sentTimes.length - 1] < 250)) {
-    b.classList.add('cool'); setTimeout(() => b.classList.remove('cool'), 400);
-    return;
-  }
+  if (sentTimes.length && now - sentTimes[sentTimes.length - 1] < 80) return; // accidental double fire
+  if (sentTimes.length >= 40) { b.classList.remove('cool'); void b.offsetWidth; b.classList.add('cool'); return; }
   sentTimes.push(now);
-  be.sendReaction(b.dataset.e).catch(() => showFlash('Reaction not sent. Check your connection.'));
+  // instant local feedback
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
   const f = document.createElement('span');
   f.className = 'mini';
   f.textContent = b.dataset.e;
   const r = b.getBoundingClientRect();
-  f.style.left = r.left + r.width / 2 + 'px';
+  f.style.left = r.left + r.width / 2 + (Math.random() - 0.5) * 30 + 'px';
   f.style.top = r.top + 'px';
   f.addEventListener('animationend', () => f.remove());
   $('#mini-fx').appendChild(f);
-  if (navigator.vibrate) navigator.vibrate(12);
+  if (navigator.vibrate) navigator.vibrate(10);
+  // then send, without waiting
+  be.sendReaction(b.dataset.e).catch(() => showFlash('Reaction not sent. Check your connection.'));
+}
+$('#reactions').addEventListener('pointerdown', (ev) => {
+  if (ev.button > 0) return;
+  ev.preventDefault();
+  react(ev.target.closest('.react'));
 });
+// keyboard users (Enter/Space) still work
+$('#reactions').addEventListener('click', (ev) => { if (ev.detail === 0) react(ev.target.closest('.react')); });
 
 // ---------- ask ----------
 const ask = $('#ask');
